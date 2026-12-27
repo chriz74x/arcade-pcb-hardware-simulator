@@ -1,8 +1,14 @@
-# Psychic 5 HW Simulator — Hands-on experiments
+# HW Simulator — Hands-on experiments
 
-[User guide](USER-GUIDE.md) · [Project README](README.md) · [Download](https://github.com/chriz74x/psychic5-hw-simulator/releases/latest)
+[User guide](USER-GUIDE.md) · [Project README](README.md) · [Download](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest)
 
-Explore the Psychic 5 hardware by following signals, manipulating individual pins and introducing faults.
+Explore the hardware by following signals, manipulating individual pins and introducing faults.
+
+The boards are reconstructed from publicly available schematics. Full correspondence with the original hardware is not guaranteed. Behaviour and fault experiments may differ from a real board.
+
+[Psychic 5](#psychic-5) · [Ghosts'n Goblins](#ghostsn-goblins)
+
+## Psychic 5
 
 **Before starting:** launch the simulator with the World ROM set, reach attract mode and clear any active interventions. Restore the board after each experiment. Use Slow motion for PIN-intensive operations and reset the game if necessary. Perform these experiments only in the simulator, never on a powered real PCB.
 
@@ -288,6 +294,210 @@ The switch closes a connection to GND when set to ON. The CPU reads the resultin
 The 74LS374 captures a data word on a clock edge. Holding CLK low prevents new sound commands from reaching the latch. This does not necessarily stop sounds already playing or other clocks in the audio subsystem.
 
 **Restore:** repair pin 11, detach the probe and return AUDIO to FAST. Reset if necessary.
+
+## Ghosts'n Goblins
+
+Select **Ghosts'n Goblins** at startup. The CPU PCB is **A** and the VIDEO PCB is **B**. Use **Find component / net** to locate the IC, then open **Inspect** and select **DIP**.
+
+For the first eight experiments, let the demonstration reach the graveyard. Pause with **Run** while the knight and a zombie are on screen. Apply one fault at a time and resume briefly. The pictures compare the same point in the demonstration with and without the fault. The last experiment starts with the clock disconnected at power-up.
+
+### 1. Vertical stripes in the background
+
+**Setup:** VIDEO PCB, pause at the start of the graveyard demonstration.
+
+1. Find **B.4A**, a 74LS194.
+2. Click **Remove component**.
+3. Resume with **Run**. Compare the sky, the trees and the lettering.
+
+![B.4A in Inspect, component removed](images/gng/b4a-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the B.4A experiment](images/gng/b4a-normal.png) | ![Vertical stripes in the background at B.4A](images/gng/b4a-fault.png) |
+
+Alternating grey and black columns fill the sky. The title and the figures remain visible.
+
+The shift register loads `B_X0` to `B_X3` and shifts the background data under the control of `B_S6M`. Removing it disconnects the outputs on `B_XQA0` and `B_XQD0`.
+
+**Restore:** click **Refit component** on B.4A. Resume for a few frames.
+
+![Display after repairing B.4A](images/gng/b4a-restored.png)
+
+### 2. Background tiles turned upside down
+
+**Setup:** VIDEO PCB, pause at the start of the graveyard demonstration.
+
+1. Find **B.6A**, a 74LS273.
+2. Select **pin 15 (Q5)** and click **Lift**.
+3. Resume with **Run**. Look at the grass, the tree branches and the edges of the gravestones.
+
+![B.6A in Inspect, pin 15 (Q5) lifted](images/gng/b6a-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the B.6A experiment](images/gng/b6a-normal.png) | ![Background tiles turned upside down at B.6A](images/gng/b6a-fault.png) |
+
+The grass is broken into strips. Pieces of the trees and gravestones appear upside down inside the background tiles.
+
+Pin 15 carries `B_SVFLIP`, the vertical flip attribute latched from `B_DF5`. It selects the order in which the rows of a tile are read.
+
+**Restore:** click **Repair component** on B.6A. Resume for a few frames.
+
+![Display after repairing B.6A](images/gng/b6a-restored.png)
+
+### 3. A second copy of the background
+
+**Setup:** VIDEO PCB, pause at the start of the graveyard demonstration.
+
+1. Find **B.10D**, a 74LS273.
+2. Select **pin 19 (Q7)** and click **Lift**.
+3. Resume with **Run**. Compare the ground above and below the title.
+
+![B.10D in Inspect, pin 19 (Q7) lifted](images/gng/b10d-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the B.10D experiment](images/gng/b10d-normal.png) | ![A second copy of the background at B.10D](images/gng/b10d-fault.png) |
+
+The same strip of grass, trees and gravestones appears twice. There is still only one knight.
+
+The register samples `B_V128F` on pin 18. Pin 19 supplies `B_VL7`, the high bit of the background line number. With that output disconnected, rows 128 lines apart can select the same scenery.
+
+**Restore:** click **Repair component** on B.10D. Resume for a few frames.
+
+![Display after repairing B.10D](images/gng/b10d-restored.png)
+
+### 4. Missing sprites
+
+**Setup:** VIDEO PCB, pause at the start of the graveyard demonstration.
+
+1. Find **B.11E**, a 2114 SRAM memory chip.
+2. Click **Remove component**.
+3. Resume with **Run**. Watch the knight, the zombie and the pot on the right.
+
+![B.11E in Inspect, component removed](images/gng/b11e-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the B.11E experiment](images/gng/b11e-normal.png) | ![Missing sprites at B.11E](images/gng/b11e-fault.png) |
+
+The figures and the pot disappear. The trees, fence and title remain visible.
+
+This RAM stores four bits of object data. Its data pins connect to `DE0` through `DE3`, with writes controlled by `OWE`. Removing the RAM interrupts that part of the sprite data path.
+
+**Restore:** click **Refit component** on B.11E. Resume for a few frames.
+
+![Display after repairing B.11E](images/gng/b11e-restored.png)
+
+### 5. Alternate lines missing from sprites
+
+**Setup:** VIDEO PCB, pause at the start of the graveyard demonstration.
+
+1. Find **B.7L**, a 74LS257.
+2. Click **Remove component**.
+3. Resume with **Run**. Compare the outlines of the knight and the zombie with the grass behind them.
+
+![B.7L in Inspect, component removed](images/gng/b7l-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the B.7L experiment](images/gng/b7l-normal.png) | ![Alternate lines missing from sprites at B.7L](images/gng/b7l-fault.png) |
+
+The figures and the pot are drawn in thin horizontal strips. The ground remains continuous.
+
+The multiplexer selects between the line data `LQ20`–`LQ23` and the colour inputs `COL0`–`COL3`. Removing it disconnects the four outputs `LINE20`–`LINE23` from one of the sprite line paths.
+
+**Restore:** click **Refit component** on B.7L. Resume for a few frames.
+
+![Display after repairing B.7L](images/gng/b7l-restored.png)
+
+### 6. Scenery behind the sprites
+
+**Setup:** CPU PCB, pause at the start of the graveyard demonstration.
+
+1. Find **A.1F**, a 74LS20.
+2. Select **pin 6 (Y)** and click **Lift**.
+3. Resume with **Run**. Look at the trees, the fence and the ground around the figures.
+
+![A.1F in Inspect, pin 6 (Y) lifted](images/gng/a1f-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the A.1F experiment](images/gng/a1f-normal.png) | ![Scenery behind the sprites at A.1F](images/gng/a1f-fault.png) |
+
+The trees, fence and much of the ground disappear. The knight, the zombie and a gravestone remain visible against black.
+
+The four inputs `OBJA` to `OBJD` feed a NAND gate. Pin 6 supplies `OBJ_TRANS` to the mixer, which uses it to show the scenery through transparent sprite pixels.
+
+**Restore:** click **Repair component** on A.1F. Resume for a few frames.
+
+![Display after repairing A.1F](images/gng/a1f-restored.png)
+
+### 7. Repeated strips of the picture
+
+**Setup:** CPU PCB, pause at the start of the graveyard demonstration.
+
+1. Find **A.1L**, a 74LS161.
+2. Select **pin 11 (QD)** and click **Lift**.
+3. Resume with **Run**. Compare the timer, the title and the ground.
+
+![A.1L in Inspect, pin 11 (QD) lifted](images/gng/a1l-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the A.1L experiment](images/gng/a1l-normal.png) | ![Repeated strips of the picture at A.1L](images/gng/a1l-fault.png) |
+
+Parts of the timer and title repeat vertically. Narrow horizontal strips of the ground repeat across the lower part of the picture.
+
+Pin 11 supplies `V16` from the vertical counter. Disconnecting this bit affects the selection of lines 16 rows apart.
+
+**Restore:** click **Repair component** on A.1L. Resume for a few frames.
+
+![Display after repairing A.1L](images/gng/a1l-restored.png)
+
+### 8. The blue channel
+
+**Setup:** CPU PCB, pause at the start of the graveyard demonstration.
+
+1. Find **A.8C**, a 74HCT367.
+2. Click **Remove component**.
+3. Resume with **Run**. Compare the blue lettering and the knight’s armour with the sky and grass.
+
+![A.8C in Inspect, component removed](images/gng/a8c-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the A.8C experiment](images/gng/a8c-normal.png) | ![The blue channel at A.8C](images/gng/a8c-fault.png) |
+
+Blue disappears. The white lettering turns yellow and the red parts of the title remain red.
+
+The four buffers connect `B0`–`B3` to `BOUT0`–`BOUT3`. Removing the package disconnects all four blue outputs.
+
+**Restore:** click **Refit component** on A.8C. Resume for a few frames.
+
+![Display after repairing A.8C](images/gng/a8c-restored.png)
+
+### 9. Interrupt the 6 MHz clock
+
+**Setup:** CPU PCB, pause as soon as the board starts, before the title appears.
+
+1. Find **A.1J**, a 74HCT367.
+2. Select **pin 7 (3Y)** and click **Lift**.
+3. Resume with **Run**. Watch the monitor during start-up.
+
+![A.1J in Inspect, pin 7 (3Y) lifted](images/gng/a1j-inspect.png)
+
+| Normal | Fault |
+| --- | --- |
+| ![Normal display before the A.1J experiment](images/gng/a1j-normal.png) | ![Interrupt the 6 MHz clock at A.1J](images/gng/a1j-fault.png) |
+
+The normal title screen does not appear. The monitor stays grey with a thin black strip at the top.
+
+Pin 6 receives `X6M`. Pin 7 drives the buffered `6M` clock. Lifting the output interrupts that clock even if the package leg still shows a logic level.
+
+**Restore:** click **Repair component** on A.1J. Resume and allow the board to start. The picture below shows the title after an early repair during start-up.
+
+![Display after repairing A.1J](images/gng/a1j-restored.png)
 
 ## Troubleshooting
 

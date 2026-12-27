@@ -1,17 +1,47 @@
-# Psychic 5 HW Simulator — User Guide
+# HW Simulator — User Guide
 
-For the v1.2 interface.
+For the v2.0 interface.
 
-[Download the latest release](https://github.com/chriz74x/psychic5-hw-simulator/releases/latest) · [Hands-on experiments](EXPERIMENTS.md) · [Project README](README.md)
+[Download the latest release](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest) · [Hands-on experiments](EXPERIMENTS.md) · [Project README](README.md)
+
+The boards are reconstructed from publicly available schematics. Full correspondence with the original hardware is not guaranteed. Behaviour and fault experiments may differ from a real board.
 
 ## 1. Start the simulator
 
-1. Download the package for your operating system. Extract the ZIP, or copy all contents of the DMG to a writable folder.
-2. Place your own **World version** of `psychic5.zip` in the empty `roms` folder next to the executable or macOS app bundle. Keep it zipped.
-3. Launch Psychic 5 HW Simulator. The default configuration is **FAST** for all eight execution domains and **Realtime** on.
-4. Wait for the arcade screen. In the normal workspace, **Run** starts or pauses the board; **HOLD RESET** resets it when held and released while running. The monitor can be rotated 90 or 270 degrees.
+1. Extract the entire ZIP or copy both **HW Simulator.app** and **roms** from the disk image to the same writable folder. Keep **roms** beside the app or **HW Simulator.exe**.
+2. Open **HW Simulator**. If a warning appears on first launch, proceed only if you trust the download.
 
-The original ROMs are not included.
+   - **macOS:** If the app is blocked, click **Done**, then go to **System Settings > Privacy & Security > Open Anyway**.
+   - **Windows:** If SmartScreen appears, click **More info > Run anyway**.
+
+   The selector lists each game, its PCBs and the status of its ROM set.
+
+3. Click **Open ROM folder**. Place your own archive in the folder, still zipped. Only the set for the game you want to run is required.
+
+   | Game | Archive |
+   | --- | --- |
+   | Psychic 5 | `psychic5.zip` (World version, ten files at the archive root) |
+   | Ghosts'n Goblins | `gng.zip` or `gngb.zip` (complete gngb set) |
+
+4. Click **Recheck ROMs**. If a board is unavailable, check the message beside it and replace the missing or incorrect set.
+5. Click **Start** beside the game. Close and reopen the application to choose another board.
+
+Original game ROMs are not included.
+
+The selector checks `roms` beside the application first. If that folder is missing or cannot be used, it opens the system folder instead. Each game is checked separately, so a set already installed in the system folder still works when the local folder is empty or contains only the other game.
+
+**Open ROM folder** opens the location shown. If the games use different folders, the game using the system folder has its own **Open ROM folder** button.
+
+If macOS launches the app from a temporary location, the original adjacent folder may be out of reach. Quit, move the app in Finder to a writable folder with `roms` beside it, and reopen it. You can also use the system folder shown in the selector.
+
+| System | System ROM folder |
+| --- | --- |
+| macOS | `~/Library/Application Support/HW Simulator/roms` |
+| Windows | `%LOCALAPPDATA%\HW Simulator\roms` |
+
+Both boards start running with **Realtime** selected and all eight domains in **FAST**. **Run** pauses or resumes the board. To reset it, hold and release **HOLD RESET** while running.
+
+Psychic 5 opens at 270 degrees and can be rotated to 90 degrees. Ghosts'n Goblins opens at 180 degrees and can be rotated to 0 degrees.
 
 ## 2. Simulator interface
 
@@ -45,8 +75,10 @@ An isolated output can still have an internal H/L drive. It cannot deliver that 
 | 5 / 6 | Coin 1 / 2 |
 | 1 / 2 | Player 1 / 2 Start |
 | 9 | Service |
+| W / S / A / D | Player 2 up / down / left / right (Ghosts'n Goblins) |
+| F / G | Player 2 buttons 1 / 2 (Ghosts'n Goblins) |
 
-The normal interface has on-screen cabinet controls, including TEST, and player controls. Direction, action and Start mouse buttons are momentary: release the mouse, or move off the button, to release that contact. Click outside the component search field to re-enable keyboard shortcuts.
+The normal interface has on-screen cabinet controls, including TEST on Psychic 5, and player controls. Direction, action and Start mouse buttons are momentary: release the mouse, or move off the button, to release that contact. Click outside the component search field to re-enable keyboard shortcuts.
 
 ### DIP switch banks
 
@@ -57,16 +89,18 @@ The normal interface has on-screen cabinet controls, including TEST, and player 
 1. Click **DIP1 / DIP2** below the monitor.
 2. Each bank has eight numbered switches. ON closes the contact (up); OFF opens it (down).
 3. The Inspect panel tells you which combination is selected. Change a single switch at a time.
-4. For example, DIP1 switch 3 ON disables **demo sound** in attract mode. Switch it back OFF to restore the normal setting.
+4. On Psychic 5, DIP1 switch 3 ON disables **demo sound** in attract mode. Switch it back OFF to restore the normal setting.
 5. Reset or restart the game if a setting is only read at startup.
 
 The settings table in Inspect is the reference for lives, difficulty, cabinet, flip screen, coinage and other options.
 
 ## 4. Component inspection
 
+In Ghosts'n Goblins, `A.` identifies the CPU PCB and `B.` the VIDEO PCB. Select the CPU PCB and type `A.1F` or `1F` in the search box. Both find the same IC. On the VIDEO PCB, use the full reference, for example `B.4A`.
+
 - Pick **CPU PCB** or **VIDEO PCB**.
 - **Board:** logical placement. Tiles are coloured by domain.
-- **List:** compact list. Use **Find component / net** to search, e.g. `V_Upos_5F`, `U7` or `V.CLK6M`. A prefix of `C_` means CPU PCB and `V_` means VIDEO PCB.
+- **List:** compact list. Use **Find component / net** to search, e.g. `V_Upos_5F`, `U7` or `V.CLK6M`. On Psychic 5, a prefix of `C_` means CPU PCB and `V_` means VIDEO PCB.
 - **Physical PCB:** photographic placement. Scroll or use + / - to zoom, drag to pan, and press **Fit** to reset the camera. **Expand** provides more space.
 - Parts whose positions have not been established are placed in the unmapped lane.
 
@@ -145,7 +179,7 @@ The probe displays sampled logic states; transitions between samples may be miss
    - **Bus view:** if the selected network is a recognised indexed address/data bus, the panel shows its bits and hex value. X means an unresolved hex digit (Z, contention or missing bit). Click a bit to inspect its net.
 4. Press **Use PIN** and advance time. Use **Slow motion** for the most readable transitions. A static line or endpoint highlight does not necessarily mean a signal is changing.
 5. Select another pin to trace a different network. A previously unconnected pin can be inspected without replacing a valid existing trace seed.
-6. Where a selected net reaches a real inter-board connector, a badge such as `-> CPU PCB` identifies the other board. Change board selector to continue inspecting the matching connection.
+6. Where a selected net reaches a real inter-board connector, a badge such as `-> CPU PCB` identifies the other board. Select the other PCB in Signal Flow to inspect the matching connection.
 
 ![Close-up of the recognised foreground address bus](images/guide/native/bus.webp)
 
@@ -160,9 +194,9 @@ Coloured paths represent netlist connections.
 | Control | Effect |
 | --- | --- |
 | Real time | Target normal emulated speed. PIN may run more slowly. |
-| Slow motion | 120 ticks = 1 microsecond per UI refresh; observed domains and CLOCK are normally put in PIN unless explicitly overridden. |
+| Slow motion | 1 microsecond per UI refresh (120 ticks on Psychic 5, 24 on Ghosts'n Goblins); observed domains and CLOCK are normally put in PIN unless explicitly overridden. |
 | Pause | Stop advancing simulated time for inspection. |
-| Clock step | While paused, advance to the next scheduled oscillator edge (12 or 5 MHz). |
+| Clock step | While paused, advance to the next oscillator edge on Psychic 5 or by one tick on Ghosts'n Goblins. |
 
 ## 9. Follow Signal and Component Logic View
 
