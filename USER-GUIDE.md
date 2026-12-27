@@ -9,7 +9,7 @@ The boards are reconstructed from publicly available schematics. Full correspond
 ## 1. Start the simulator
 
 1. Extract the entire ZIP or copy both **HW Simulator.app** and **roms** from the disk image to the same writable folder. Keep **roms** beside the app or **HW Simulator.exe**.
-2. Open **HW Simulator**. If a warning appears on first launch, proceed only if you trust the download.
+2. Open **HW Simulator**. If a warning appears on first launch:
 
    - **macOS:** If the app is blocked, click **Done**, then go to **System Settings > Privacy & Security > Open Anyway**.
    - **Windows:** If SmartScreen appears, click **More info > Run anyway**.
