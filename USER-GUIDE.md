@@ -1,6 +1,6 @@
 # HW Simulator — User Guide
 
-For the v2.1 interface.
+For the v2.2 interface.
 
 [Download the latest release](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest) · [Hands-on experiments](EXPERIMENTS.md) · [Project README](README.md)
 
@@ -112,6 +112,110 @@ Move the pointer over a package, away from its pins, to read the placement note.
 
 Click a component. In **Inspect**, the DIP drawing displays the notch, package number, pin functions and states. Select **Logic** to see functional units where a supported internal logic map exists. For complex parts, such as Z80s, EPROMs and YM2203s, the diagram groups pins by function.
 
+### Cabinet edge connectors
+
+Select **C_JAMMA1** in Psychic 5 or **A.EDGE** in Ghosts'n Goblins and open **Inspect** to see the contact labels, functions and nets.
+
+#### Psychic 5
+
+| Contact | Function | Net |
+|---|---|---|
+| 1 | GND | GND |
+| 2 | GND | GND |
+| 3 | +5 V | VCC |
+| 4 | +5 V | VCC |
+| 5 | -5 V | — |
+| 6 | +12 V | +12V |
+| 8 | COUNTER1 | C.JAMMA_COIN1 |
+| 9 | LOCKOUT1 | GND |
+| 10 | SP+ | C.SP+ |
+| 11 | NC | — |
+| 12 | VIDEO-R | C.RGB_RED |
+| 13 | VIDEO-B | C.RGB_BLUE |
+| 14 | VIDEO-GND | GND |
+| 15 | TEST | C.JAMMA_TEST |
+| 16 | COIN1 | C.JAMMA_COIN1 |
+| 17 | P1-START | C.JAMMA_P1_START |
+| 18 | P1-UP | C.JAMMA_P1_UP |
+| 19 | P1-DOWN | C.JAMMA_P1_DOWN |
+| 20 | P1-LEFT | C.JAMMA_P1_LEFT |
+| 21 | P1-RIGHT | C.JAMMA_P1_RIGHT |
+| 22 | P1-BUTTON1 | C.JAMMA_P1_BUTTON1 |
+| 23 | P1-BUTTON2 | C.JAMMA_P1_BUTTON2 |
+| 24 | P1-BUTTON3 | C.JAMMA_P1_BUTTON3 |
+| 25 | NC | — |
+| 26 | NC | — |
+| 27 | GND | GND |
+| 28 | GND | GND |
+| A | GND | GND |
+| B | GND | GND |
+| C | +5 V | VCC |
+| D | +5 V | VCC |
+| E | -5 V | — |
+| F | +12 V | +12V |
+| J | COUNTER2 | C.JAMMA_COIN2 |
+| K | LOCKOUT2 | GND |
+| L | SP- | C.SP- |
+| M | NC | — |
+| N | VIDEO-G | C.RGB_GREEN |
+| P | VIDEO-SYNC | C./CSYNC |
+| R | SERVICE | C.JAMMA_SERVICE |
+| S | TILT | — |
+| T | COIN2 | C.JAMMA_COIN2 |
+| U | P2-START | C.JAMMA_P2_START |
+| V | P2-UP | C.JAMMA_P2_UP |
+| W | P2-DOWN | C.JAMMA_P2_DOWN |
+| X | P2-LEFT | C.JAMMA_P2_LEFT |
+| Y | P2-RIGHT | C.JAMMA_P2_RIGHT |
+| Z | P2-BUTTON1 | C.JAMMA_P2_BUTTON1 |
+| a | P2-BUTTON2 | C.JAMMA_P2_BUTTON2 |
+| b | P2-BUTTON3 | C.JAMMA_P2_BUTTON3 |
+| c | NC | — |
+| d | NC | — |
+| e | GND | GND |
+| f | GND | GND |
+
+#### Ghosts'n Goblins
+
+| Contact | Function | Net |
+|---|---|---|
+| 5 | R | VIDEO_R |
+| 6 | B | VIDEO_B |
+| 9 | 1P SHOT2 | CTRL0 |
+| 10 | 1P SHOT1 | CTRL1 |
+| 11 | 1P UP | CTRL4 |
+| 12 | 1P DOWN | CTRL5 |
+| 13 | 1P LEFT | CTRL6 |
+| 14 | 1P RIGHT | CTRL7 |
+| 15 | GND | GND |
+| 16 | 1P SELECT | CTRL13 |
+| 17 | D4 | CTRL19 |
+| 18 | COIN1 | CTRL17 |
+| 19 | GND | GND |
+| 22 | Counter +12 V | A4_12V |
+| 23 | COUNTER 1 | COUNTER1_OUT |
+| 24 | Speaker + | SP_PLUS |
+| 25 | +12 V | A4_12V |
+| 26 | GND (12 V) | GND |
+| E | G | VIDEO_G |
+| F | CMP SYNC | VIDEO_CSYNC |
+| K | 2P SHOT2 | CTRL2 |
+| L | 2P SHOT1 | CTRL3 |
+| M | 2P UP | CTRL8 |
+| N | 2P DOWN | CTRL9 |
+| P | 2P LEFT | CTRL10 |
+| R | 2P RIGHT | CTRL11 |
+| S | GND | GND |
+| T | 2P SELECT | CTRL12 |
+| U | D5 | CTRL18 |
+| V | COIN2 | CTRL16 |
+| W | GND | GND |
+| Z | Counter +12 V | A4_12V |
+| a | COUNTER 2 | COUNTER2_OUT |
+| b | Speaker - | SP_MINUS |
+| c | +12 V | A4_12V |
+| d | GND (12 V) | GND |
+
 ## 5. Execution modes
 
 | Mode | When to use it |
@@ -132,6 +236,8 @@ After an experiment, repair the intervention first, then return affected domains
 ## 6. Pin actions and fault injection
 
 In the normal Inspect view, click a numbered DIP or Logic terminal to open **Pin actions**. In the Signal Flow PCB map, a direct pin click traces the net without opening the popup; in that workspace's right-hand DIP or Logic tab, a pin click both selects/traces the connected signal and opens Pin actions.
+
+Click **Close** or click outside **Pin actions** to close the window. An outside click leaves the control underneath untouched.
 
 ![Two inverter units with an unrelated pin intervention](images/guide/native/unused-pin.webp)
 

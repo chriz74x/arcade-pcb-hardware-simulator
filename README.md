@@ -1,4 +1,4 @@
-# HW Simulator v2.1
+# HW Simulator v2.2
 
 A hardware-level simulator of the original Jaleco Psychic 5 (1987) and Capcom Ghosts'n Goblins (1985) arcade boards, designed as an interactive virtual electronics laboratory and diagnostic bench.
 
@@ -12,6 +12,10 @@ The boards are reconstructed from publicly available schematics. Full correspond
 
 - [Illustrated User Guide](USER-GUIDE.md) — installation, simulator controls and circuit inspection.
 - [Hands-on Hardware Experiments](EXPERIMENTS.md) — 21 illustrated experiments covering signal tracing, fault injection and circuit behaviour.
+
+## What's new in v2.2
+
+You can inspect the cabinet edge connector on both boards. Zoom in on the physical PCB to read the contact labels, then click a contact to open **Pin actions**. Click outside the window to close it.
 
 ## What's new in v2.1
 
