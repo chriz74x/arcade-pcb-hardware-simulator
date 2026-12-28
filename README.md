@@ -1,4 +1,4 @@
-# HW Simulator v2.0
+# HW Simulator v2.1
 
 A hardware-level simulator of the original Jaleco Psychic 5 (1987) and Capcom Ghosts'n Goblins (1985) arcade boards, designed as an interactive virtual electronics laboratory and diagnostic bench.
 
@@ -13,28 +13,37 @@ The boards are reconstructed from publicly available schematics. Full correspond
 - [Illustrated User Guide](USER-GUIDE.md) — installation, simulator controls and circuit inspection.
 - [Hands-on Hardware Experiments](EXPERIMENTS.md) — 21 illustrated experiments covering signal tracing, fault injection and circuit behaviour.
 
-## What's new in v2.0
+## What's new in v2.1
 
-- **Ghosts'n Goblins:** inspect the Capcom 85606 CPU and VIDEO PCBs and follow the signals between them.
+In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN and leave the other domains in FAST. Selecting CLOCK or CPU in PIN runs the whole board in PIN.
+
+## Features
+
+- Native application for macOS and Windows.
 - **Board selector:** choose either game at startup. Open the ROM folder and recheck the archives without leaving the selector.
-- **PIN mode:** the interface continues to respond to controls while the simulator advances the circuit in short intervals.
+- **PIN mode:** inspect live pin states and use the controls while the circuit runs.
 - **Realtime:** both boards start running with Realtime selected. The monitor opens at 270 degrees for Psychic 5 and 180 degrees for Ghosts'n Goblins.
+- Interactive CPU and VIDEO PCBs, with logical layout, photographic placement and component list views.
+- Inspect address and data buses and use the logic probe to follow a pin over time.
+- **Pin actions:** select a pin in DIP or Logic to lift it, cut a trace, add a jumper or force a level with GND or VCC.
+- Component removal, refit and repair.
+- Original program execution on two Z80s in Psychic 5 and an MC6809 and a Z80 in Ghosts'n Goblins.
+- Foreground, background, sprite and video mixer simulation.
+- Dual YM2203 FM and SSG audio simulation.
+- JAMMA arcade controls and interactive DIP switch configuration.
 
 ## Signal tracing and inspection
 
-<a href="images/v1.2-signal-flow.webp"><img src="images/v1.2-signal-flow.webp" alt="Psychic 5 HW Simulator v1.2 - Signal Flow, Component Logic View and detached arcade monitor" width="1000"></a>
+<a href="images/guide/psychic5-logic.png"><img src="images/guide/psychic5-logic.png" alt="Psychic 5 — Follow Signal and the two flip-flops in V_U38" width="1000"></a>
 
-*Downstream signal tracing from the 74LS74 clock divider on the VIDEO PCB, with Component Logic View and a detached arcade monitor running in slow motion.*
+*Downstream signal tracing from the 74LS74 clock divider on the VIDEO PCB, with the second flip-flop selected in Logic.*
 
 - **Signal Flow:** interactive signal tracing across the CPU and VIDEO PCBs, including cross-board connections.
 - **Signal Activity:** display of observed signal transitions in PIN mode.
 - **Follow Signal:** upstream and downstream tracing with configurable depth from 1 to 8 component stages.
 - **Component Logic View:** internal logic gates and functional blocks with live terminal states and synchronised signal tracing.
-- **Interactive pin actions:** fault injection, probes and repair directly from DIP and Logic views.
 - **Timing controls:** real-time execution, slow motion, pause and clock stepping.
 - **Detachable monitor:** separate native arcade monitor window on macOS and Windows.
-
-Signal Flow traces connections between components across both PCBs and highlights signal activity in PIN mode.
 
 ## Simulation architecture
 
@@ -43,35 +52,25 @@ Two complementary execution modes:
 - **PIN:** digital simulation at component and terminal level, including logic states, floating signals, bus contention and signal propagation.
 - **FAST:** optimised functional simulation for real-time execution. Internal pin states can be incomplete or out of date.
 
-The eight hardware domains — CLOCK, CPU, FG, BG, SPRITE, MIXER, INPUT and AUDIO — can be switched independently between PIN and FAST. Introducing a physical intervention automatically switches the affected domains to PIN.
-
-## Features
-
-- Native application for macOS and Windows.
-- Independent PIN and FAST execution domains.
-- Interactive CPU and VIDEO PCBs, with logical layout, photographic placement and component list views.
-- IC package, pinout and internal logic inspection.
-- Live terminal states, signal tracing, bus inspection and sampled digital logic probes.
-- Pin lifting, trace cutting, virtual jumpers and forced logic levels through GND and VCC.
-- Component removal, refit and repair.
-- Original program execution on two Z80s in Psychic 5 and an MC6809 and a Z80 in Ghosts'n Goblins.
-- Foreground, background, sprite and video mixer simulation.
-- Dual YM2203 FM and SSG audio simulation.
-- JAMMA arcade controls and interactive DIP switch configuration.
+Use the eight domain buttons to choose PIN or FAST. Applying a fault switches the affected domains to PIN automatically.
 
 ## Simulator interface
 
-<a href="images/v1.0-video-inspect.webp"><img src="images/v1.0-video-inspect.webp" alt="Psychic 5 HW Simulator v1.0 - VIDEO PCB and foreground EPROM inspection" width="800"></a>
+<a href="images/guide/psychic5-board.png"><img src="images/guide/psychic5-board.png" alt="Psychic 5 — VIDEO PCB and foreground EPROM at 5F" width="800"></a>
 
 *VIDEO PCB logical layout, arcade monitor, domain controls and inspection of the 27256 foreground EPROM at position 5F.*
 
-<a href="images/v1.0-cpu-dip.webp"><img src="images/v1.0-cpu-dip.webp" alt="Psychic 5 HW Simulator v1.0 - CPU PCB and DIP switch configuration" width="800"></a>
+<a href="images/guide/psychic5-dip.png"><img src="images/guide/psychic5-dip.png" alt="Psychic 5 — CPU PCB and DIP switch settings" width="800"></a>
 
 *CPU PCB logical layout, arcade monitor, DIP switch banks and decoded switch configurations.*
 
-<a href="images/v1.0-physical-pcb.webp"><img src="images/v1.0-physical-pcb.webp" alt="Psychic 5 HW Simulator v1.0 - Physical CPU PCB placement" width="800"></a>
+<a href="images/guide/psychic5-physical.png"><img src="images/guide/psychic5-physical.png" alt="Psychic 5 — expanded CPU PCB layout" width="800"></a>
 
-*Physical CPU PCB view, based on board photographs. Components without an assigned physical position appear in the unmapped area.*
+*Physical CPU PCB view, based on board photographs. Components without an assigned physical position appear in the UNPLACED area.*
+
+<a href="images/guide/gng-board.png"><img src="images/guide/gng-board.png" alt="Ghosts'n Goblins — 85606-B-2 and the 74LS273 at B.6A" width="800"></a>
+
+*Ghosts'n Goblins. The video board is selected on the left. Inspect shows the eight data inputs and outputs of B.6A.*
 
 ## Project origin and hardware fault reproduction
 

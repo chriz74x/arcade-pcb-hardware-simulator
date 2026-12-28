@@ -125,7 +125,7 @@ The oscillator continues to drive its own output after the leg is lifted, but th
 
 ![Clock-divider schematic](images/guide/clock-divider.svg)
 
-![U38.9 in Logic view with Downstream depth 2](images/guide/flow-logic-detached.webp)
+![U38.9 in Logic view with Downstream depth 2](images/guide/psychic5-logic.png)
 
 Pin 8 feeds pin 12 through `V.DIV_D`. On each rising clock edge, Q2 takes the previous value of /Q2 and toggles. This divides the 12 MHz input clock by two, producing a 6 MHz output.
 
@@ -150,7 +150,7 @@ Use Clock step to inspect the logic one oscillator edge at a time. Static depend
 
 ![Clock signals with the receiving branch cut and restored](images/guide/cut-trace-measurement.svg)
 
-Cut trace isolates the selected PCB connection while leaving the source connected to its net. Use Trace Net to inspect the remaining connections. The simulator represents pad-to-net connectivity rather than individual geometric segments of copper tracks.
+Cut trace isolates the selected PCB connection while leaving the source connected to its net. Use **Trace Net / Logic State** to see which pins remain connected.
 
 **Restore:** repair pin 11 and return CLOCK to FAST when finished.
 
@@ -231,7 +231,7 @@ Board-local net names and physical pin numbers can differ across a connector. Fo
 
 ![Amber net overlay after linking the divider outputs](images/guide/native/contention-board.webp)
 
-Amber indicates multiple active drivers or contention. A conflict occurs when drivers simultaneously assert incompatible logic levels. The digital resolver detects incompatible drive states but does not model current draw or component damage.
+The amber marker shows a logic conflict when the two outputs drive opposite levels.
 
 **Restore:** remove the jumper, clear any remaining intervention and return CLOCK to FAST. Reset if necessary.
 
@@ -286,7 +286,7 @@ The switch closes a connection to GND when set to ON. The CPU reads the resultin
 
 ![U18 sound latch: normal and pin 11 lifted and grounded](images/guide/native/sound-latch.webp)
 
-| Latch clock | Observed H/L transitions over 0.25 s after P1_START |
+| Latch clock | H/L transitions in the first 0.25 s after P1_START |
 | --- | ---: |
 | Normal | 26 |
 | Isolated and grounded | 0 |
@@ -299,7 +299,7 @@ The 74LS374 captures a data word on a clock edge. Holding CLK low prevents new s
 
 Select **Ghosts'n Goblins** at startup. The CPU PCB is **A** and the VIDEO PCB is **B**. Use **Find component / net** to locate the IC, then open **Inspect** and select **DIP**.
 
-For the first eight experiments, let the demonstration reach the graveyard. Pause with **Run** while the knight and a zombie are on screen. Apply one fault at a time and resume briefly. The pictures compare the same point in the demonstration with and without the fault. The last experiment starts with the clock disconnected at power-up.
+For the first eight experiments, let the demonstration reach the graveyard. Pause with **Run** while the knight and a zombie are on screen. Apply one fault at a time and resume briefly. For experiment 9, pause as soon as the board starts and lift the clock output before the title appears.
 
 ### 1. Vertical stripes in the background
 
@@ -495,7 +495,7 @@ The normal title screen does not appear. The monitor stays grey with a thin blac
 
 Pin 6 receives `X6M`. Pin 7 drives the buffered `6M` clock. Lifting the output interrupts that clock even if the package leg still shows a logic level.
 
-**Restore:** click **Repair component** on A.1J. Resume and allow the board to start. The picture below shows the title after an early repair during start-up.
+**Restore:** click **Repair component** on A.1J. Resume and allow the board to start.
 
 ![Display after repairing A.1J](images/gng/a1j-restored.png)
 
