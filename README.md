@@ -1,6 +1,6 @@
-# HW Simulator v2.2
+# HW Simulator v2.3
 
-A hardware-level simulator of the original Jaleco Psychic 5 (1987) and Capcom Ghosts'n Goblins (1985) arcade boards, designed as an interactive virtual electronics laboratory and diagnostic bench.
+A hardware-level simulator of the original Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980) arcade boards, designed as an interactive virtual electronics laboratory and diagnostic bench.
 
 The boards are reconstructed from publicly available schematics. Full correspondence with the original hardware is not guaranteed. Behaviour and fault experiments may differ from a real board.
 
@@ -11,11 +11,37 @@ The boards are reconstructed from publicly available schematics. Full correspond
 ## Documentation
 
 - [Illustrated User Guide](USER-GUIDE.md) — installation, simulator controls and circuit inspection.
-- [Hands-on Hardware Experiments](EXPERIMENTS.md) — 21 illustrated experiments covering signal tracing, fault injection and circuit behaviour.
+- [Hands-on Hardware Experiments](EXPERIMENTS.md) — 31 illustrated experiments covering signal tracing, fault injection and circuit behaviour.
+
+## What's new in v2.3
+
+- **Pac-Man** joins the workbench. Play a game, pause it and inspect the Midway logic board without resetting the Z80. Try the [ten Pac-Man experiments](EXPERIMENTS.md#pac-man).
+- **Volume** adjusts the board potentiometer below the monitor. Use RV1 on Psychic 5, VR1 on Ghosts'n Goblins and R91 on Pac-Man.
+- **Mixed modes** are visible in Board, List and Physical PCB. Components in PIN keep their domain colours. FAST components dim and remain selectable.
+- **Signal Flow** now shows the oscilloscope when you connect a probe. Keep the trace in sight while switching between Signal, DIP and Logic.
+
+### Pac-Man on the bench
+
+<a href="images/pacman/physical.png"><img src="images/pacman/physical.png" alt="Pac-Man in play with the Midway Physical PCB and Z80 package at UB6" width="1000"></a>
+
+*Physical PCB during a game. The selected Z80 sits below the six 4 KB ROMs. The lower strip separates inferred sites from the KiCad layout.*
+
+| Domain | What to follow |
+| --- | --- |
+| CLOCK | Oscillator, dividers and raster timing |
+| CPU | Z80, address decoding and memory transactions |
+| VIDEO | Character data, colour lookup and RGB outputs |
+| SPRITE | Moving characters, counters and line memory |
+| INPUT | Cabinet controls, DIP switches and Freeze |
+| AUDIO | Wavetable circuit, R91 and the LM1877 amplifier |
+
+<a href="images/pacman/flow.png"><img src="images/pacman/flow.png" alt="UB6 pin 6 in Signal Flow, with the clock trace below the board and Logic at right" width="1000"></a>
+
+*Pin 6 of UB6 carries the CPU clock. The probe records transitions while Logic shows the other Z80 terminals. Select a pin and choose **Probe** to connect it.*
 
 ## What's new in v2.2
 
-You can inspect the cabinet edge connector on both boards. Zoom in on the physical PCB to read the contact labels, then click a contact to open **Pin actions**. Click outside the window to close it.
+You can inspect the cabinet edge connector on Psychic 5 and Ghosts'n Goblins. Zoom in on the physical PCB to read the contact labels, then click a contact to open **Pin actions**. Click outside the window to close it.
 
 ## What's new in v2.1
 
@@ -24,17 +50,17 @@ In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN
 ## Features
 
 - Native application for macOS and Windows.
-- **Board selector:** choose either game at startup. Open the ROM folder and recheck the archives without leaving the selector.
+- **Board selector:** choose a game at startup. Open the ROM folder and recheck the archives without leaving the selector.
 - **PIN mode:** inspect live pin states and use the controls while the circuit runs.
-- **Realtime:** both boards start running with Realtime selected. The monitor opens at 270 degrees for Psychic 5 and 180 degrees for Ghosts'n Goblins.
-- Interactive CPU and VIDEO PCBs, with logical layout, photographic placement and component list views.
+- **Realtime:** all three games start running with Realtime selected. The monitor opens at 270 degrees for Psychic 5, 180 degrees for Ghosts'n Goblins and 0 degrees for Pac-Man.
+- Explore paired CPU and VIDEO PCBs or a single Midway logic board in Board, Physical PCB and List.
 - Inspect address and data buses and use the logic probe to follow a pin over time.
 - **Pin actions:** select a pin in DIP or Logic to lift it, cut a trace, add a jumper or force a level with GND or VCC.
 - Component removal, refit and repair.
-- Original program execution on two Z80s in Psychic 5 and an MC6809 and a Z80 in Ghosts'n Goblins.
+- Original program execution on two Z80s in Psychic 5, an MC6809 and a Z80 in Ghosts'n Goblins, and one Z80 in Pac-Man.
 - Foreground, background, sprite and video mixer simulation.
-- Dual YM2203 FM and SSG audio simulation.
-- JAMMA arcade controls and interactive DIP switch configuration.
+- Dual YM2203 FM and SSG audio on Psychic 5 and Ghosts'n Goblins, and wavetable sound on Pac-Man.
+- JAMMA and Midway cabinet controls and interactive DIP switch configuration.
 
 ## Signal tracing and inspection
 
@@ -42,7 +68,7 @@ In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN
 
 *Downstream signal tracing from the 74LS74 clock divider on the VIDEO PCB, with the second flip-flop selected in Logic.*
 
-- **Signal Flow:** interactive signal tracing across the CPU and VIDEO PCBs, including cross-board connections.
+- **Signal Flow:** trace a net on one board or across mating CPU and VIDEO connectors.
 - **Signal Activity:** display of observed signal transitions in PIN mode.
 - **Follow Signal:** upstream and downstream tracing with configurable depth from 1 to 8 component stages.
 - **Component Logic View:** internal logic gates and functional blocks with live terminal states and synchronised signal tracing.
@@ -56,7 +82,7 @@ Two complementary execution modes:
 - **PIN:** digital simulation at component and terminal level, including logic states, floating signals, bus contention and signal propagation.
 - **FAST:** optimised functional simulation for real-time execution. Internal pin states can be incomplete or out of date.
 
-Use the eight domain buttons to choose PIN or FAST. Applying a fault switches the affected domains to PIN automatically.
+Choose PIN or FAST for each domain. Psychic 5 and Ghosts'n Goblins have eight domains each, Pac-Man has six. Applying a fault switches the affected domains to PIN automatically.
 
 ## Simulator interface
 
@@ -104,11 +130,12 @@ The matching corruption is consistent with a stuck-high condition on the foregro
    | --- | --- |
    | Psychic 5 | `psychic5.zip` (World version, ten files at the archive root) |
    | Ghosts'n Goblins | `gng.zip` or `gngb.zip` (complete gngb set) |
+   | Pac-Man | `pacman.zip` (Midway, ten files) |
 
 4. Click **Recheck ROMs**. If a board is unavailable, check the message beside it and replace the missing or incorrect set.
 5. Click **Start** beside the game. Close and reopen the application to choose another board.
 
-The selector checks `roms` beside the application first. If that folder is missing or cannot be used, it opens the system folder instead. Each game is checked separately, so a set already installed in the system folder still works when the local folder is empty or contains only the other game.
+The selector checks `roms` beside the application first. If that folder is missing or cannot be used, it opens the system folder instead. Each game is checked separately, so a set already installed in the system folder still works when the local folder is empty or contains only other games.
 
 **Open ROM folder** opens the location shown. If the games use different folders, the game using the system folder has its own **Open ROM folder** button. See the [User Guide](USER-GUIDE.md) for the system paths.
 
@@ -119,15 +146,18 @@ Original game ROMs are not included.
 | Key | Function |
 | --- | --- |
 | Arrow keys | Player 1 movement |
-| Z | Player 1 button 1 |
-| X | Player 1 button 2 |
+| Z | Player 1 button 1 (Psychic 5 and Ghosts'n Goblins) |
+| X | Player 1 button 2 (Psychic 5 and Ghosts'n Goblins) |
 | 1 | Player 1 Start |
 | 2 | Player 2 Start |
 | 5 | Coin 1 |
 | 6 | Coin 2 |
 | 9 | Service |
-| W / S / A / D | Player 2 up / down / left / right (Ghosts'n Goblins) |
+| W / S / A / D | Player 2 up / down / left / right (Ghosts'n Goblins and Pac-Man cocktail inputs) |
+| T | Pac-Man Test |
 | F / G | Player 2 buttons 1 / 2 (Ghosts'n Goblins) |
+
+For Pac-Man, press **5**, then **1** and use the arrow keys. The upright cabinet uses the same joystick for both turns.
 
 Arcade controls and DIP switches are also accessible from the graphical interface.
 
@@ -136,6 +166,7 @@ Arcade controls and DIP switches are also accessible from the graphical interfac
 - **Development:** [@chrzx74](https://x.com/chrzx74) (X)
 - **Psychic 5 schematics and FPGA Verilog reference:** @RCAVictorCo ([ika-musume](https://github.com/ika-musume))
 - **Ghosts'n Goblins board reference:** [Capcom 85606](https://honchoc64.com/gng/)
+- **Pac-Man schematic and PCB:** [Midway Pacman by joncco](https://github.com/joncco/midway-pacman/tree/f522bfb2f52a735452e34cec9f3ad7fdb26f4f79), a KiCad reproduction of the Midway design credited to Robert Yarosh. The derived netlist and placement data retain [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Adaptations include net IDs, pad mapping, population choices, inferred sites, SOUND_ON and custom 284 wiring.
 - **MC6809 non-E:** HW Simulator generic CPU model
 - **Pin-level simulation engine:** Salvatore Sanfilippo / antirez
 - **Z80 CPU core:** Andre Weissflog / floooh
@@ -143,10 +174,10 @@ Arcade controls and DIP switches are also accessible from the graphical interfac
 - **Graphical user interface:** Nuklear
 - **FM synthesis reference:** ymfm / Aaron Giles
 
-Psychic 5 was originally developed and released by Jaleco in 1987. Ghosts'n Goblins was developed and published by Capcom in 1985.
+Psychic 5 was originally developed and released by Jaleco in 1987. Ghosts'n Goblins was developed and published by Capcom in 1985. Namco developed Pac-Man. This simulation follows the Midway board.
 
 ## Distribution and licenses
 
 HW Simulator is distributed as precompiled binaries. Third-party software retains its respective licenses. Full license notices are included in the distribution packages.
 
-This is an independent hardware simulation, preservation and educational project, not affiliated with or endorsed by Jaleco or Capcom.
+This is an independent hardware simulation, preservation and educational project, not affiliated with or endorsed by Jaleco, Capcom, Namco or Midway.

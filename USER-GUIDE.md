@@ -1,6 +1,6 @@
 # HW Simulator — User Guide
 
-For the v2.2 interface.
+For the v2.3 interface.
 
 [Download the latest release](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest) · [Hands-on experiments](EXPERIMENTS.md) · [Project README](README.md)
 
@@ -22,13 +22,16 @@ The boards are reconstructed from publicly available schematics. Full correspond
    | --- | --- |
    | Psychic 5 | `psychic5.zip` (World version, ten files at the archive root) |
    | Ghosts'n Goblins | `gng.zip` or `gngb.zip` (complete gngb set) |
+   | Pac-Man | `pacman.zip` (Midway, ten files) |
 
 4. Click **Recheck ROMs**. If a board is unavailable, check the message beside it and replace the missing or incorrect set.
 5. Click **Start** beside the game. Close and reopen the application to choose another board.
 
 Original game ROMs are not included.
 
-The selector checks `roms` beside the application first. If that folder is missing or cannot be used, it opens the system folder instead. Each game is checked separately, so a set already installed in the system folder still works when the local folder is empty or contains only the other game.
+For the Midway board, check that `pacman.zip` contains all ten files. The four program ROMs are `pacman.6e`, `pacman.6f`, `pacman.6h` and `pacman.6j`. The two graphics ROMs are `pacman.5e` and `pacman.5f`. The four PROMs are `82s123.7f`, `82s126.4a`, `82s126.1m` and `82s126.3m`.
+
+The selector checks `roms` beside the application first. If that folder is missing or cannot be used, it opens the system folder instead. Each game is checked separately, so a set already installed in the system folder still works when the local folder is empty or contains only other games.
 
 **Open ROM folder** opens the location shown. If the games use different folders, the game using the system folder has its own **Open ROM folder** button.
 
@@ -39,17 +42,17 @@ If macOS launches the app from a temporary location, the original adjacent folde
 | macOS | `~/Library/Application Support/HW Simulator/roms` |
 | Windows | `%LOCALAPPDATA%\HW Simulator\roms` |
 
-Both boards start running with **Realtime** selected and all eight domains in **FAST**. **Run** pauses or resumes the board. To reset it, hold and release **HOLD RESET** while running. The button reads **RESET HELD** until you release it.
+All three boards start running with **Realtime** selected and all domains in **FAST**. Click **Run** or press **Space** to pause or resume the board. When the search field has focus, Space enters a space in your query. To reset it, hold and release **HOLD RESET** while running. The button reads **RESET HELD** until you release it.
 
-Psychic 5 opens at 270 degrees and can be rotated to 90 degrees. Ghosts'n Goblins opens at 180 degrees and can be rotated to 0 degrees.
+Psychic 5 opens at 270 degrees and can be rotated to 90 degrees. Ghosts'n Goblins opens at 180 degrees and can be rotated to 0 degrees. Pac-Man opens at 0 degrees and can be rotated to 180 degrees.
 
 ## 2. Simulator interface
 
 ![Normal layout with VIDEO PCB, arcade screen and EPROM selected](images/guide/psychic5-board.png)
 
-- **Top:** execution modes, simulated time, run/reset and timing. The eight domains are CLOCK, CPU, FG (foreground), BG (background), SPRITE, MIXER, INPUT and AUDIO.
+- **Top:** execution modes, simulated time, run/reset and timing. On Psychic 5 and Ghosts'n Goblins the eight domains are CLOCK, CPU, FG (foreground), BG (background), SPRITE, MIXER, INPUT and AUDIO. Pac-Man uses CLOCK, CPU, VIDEO, SPRITE, INPUT and AUDIO.
 - **Left:** board selection, component selection, search and domain filters.
-- **Centre:** arcade monitor, JAMMA controls, DIP switches and a digital Probe trace.
+- **Centre:** arcade monitor, cabinet controls, DIP switches and a digital Probe trace.
 - **Right:** Inspect, where a part's package, pins, actions and internal logic can be examined.
 
 Click **About** at the top of Inspect for the game title, simulator version, credits and schematic sources. Click **Close** to return.
@@ -73,48 +76,83 @@ An isolated output can still have an internal H/L drive. It cannot deliver that 
 | Key | Function |
 | --- | --- |
 | Arrow keys | Player 1 directions |
-| Z / X | Player 1 buttons 1 / 2 |
+| Z / X | Player 1 buttons 1 / 2 (Psychic 5 and Ghosts'n Goblins) |
 | 5 / 6 | Coin 1 / 2 |
 | 1 / 2 | Player 1 / 2 Start |
 | 9 | Service |
-| W / S / A / D | Player 2 up / down / left / right (Ghosts'n Goblins) |
+| W / S / A / D | Player 2 up / down / left / right (Ghosts'n Goblins and Pac-Man cocktail inputs) |
+| T | Pac-Man Test |
 | F / G | Player 2 buttons 1 / 2 (Ghosts'n Goblins) |
 
-Select **Controls (P1/P2)** below the monitor. Both games have **COIN1**, **COIN2**, **SERVICE**, **P1_START** and **P2_START**. Psychic 5 also has **TEST** and an on-screen **Button 3**. Ghosts'n Goblins shows **SPARE** and **N/C** in their place. Direction, action and Start mouse buttons are momentary: release the mouse, or move off the button, to release that contact. Click outside the component search field to re-enable keyboard shortcuts.
+Select **Controls (P1/P2)** below the monitor. Psychic 5 and Ghosts'n Goblins have **COIN1**, **COIN2**, **SERVICE**, **P1_START** and **P2_START**. Psychic 5 also has **TEST** and an on-screen **Button 3**. Ghosts'n Goblins shows **SPARE** and **N/C** in their place. Direction, action and Start mouse buttons are momentary: release the mouse, or move off the button, to release that contact. Click outside the component search field to re-enable keyboard shortcuts.
+
+On Pac-Man, wait for the startup tests to finish, press **5** for Coin 1 and **1** for Start 1. Use the arrow keys. There are no action buttons. The upright cabinet shares the main joystick between turns. W/A/S/D operate the separate cocktail contacts. **9** is Service. Hold **T** for Test, or use the on-screen **Test** switch and turn it off afterwards.
+
+### Board volume
+
+With the monitor embedded, use the slider below the picture. When the monitor is detached, use **Detached monitor tools** below the PCB in the **main window**. The slider adjusts the circuit potentiometer in PIN, FAST and mixed modes. Switching modes or resetting the board preserves the setting.
+
+| Board | Control | Initial position |
+| --- | --- | --- |
+| Psychic 5 | RV1, 1 kΩ | 75% |
+| Ghosts'n Goblins | VR1, 10 kΩ | 50% |
+| Pac-Man | R91, 10 kΩ | 80% |
 
 ### DIP switch banks
 
 ![Psychic 5 with DIP1 and DIP2 below the monitor and decoded settings in Inspect](images/guide/psychic5-dip.png)
 
-1. Click **DIP1 / DIP2** below the monitor.
+1. Click **DIP1 / DIP2** below the monitor, or **DIP1** on Pac-Man.
 2. Each bank has eight numbered switches. ON closes the contact (up); OFF opens it (down).
 3. The Inspect panel tells you which combination is selected. Change a single switch at a time.
 4. On Psychic 5, DIP1 switch 3 ON disables **demo sound** in attract mode. Switch it back OFF to restore the normal setting.
 5. Reset or restart the game if a setting is only read at startup.
 
-The settings table in Inspect is the reference for lives, difficulty, cabinet, flip screen, coinage and other options.
+Inspect decodes the available options for the selected board.
+
+### Pac-Man DIP1 (UD9)
+
+![UD9 default selection with switch 2 on and Set FD, Received FD](images/pacman/dip.png)
+
+The eight switches below the picture operate UD9. Select UD9 on the board and open **Controls (P1/P2)** to inspect its sixteen terminals. ON closes a contact to ground. **Set** is the active-low setting. **Received** combines signals sampled at several receivers and can lag a change until the circuit advances. A switch on the package connects terminal *n* to terminal *17 − n*.
+
+Read each pair in the order shown in Inspect, higher switch number first. For example, SW2 ON and SW1 OFF gives one credit per coin.
+
+| Pair position | SW2 / SW1 — Coinage | SW4 / SW3 — Lives | SW6 / SW5 — Bonus |
+| --- | --- | --- | --- |
+| OFF / OFF | 2 coins / 1 credit | 5 | None |
+| OFF / ON | 1 coin / 2 credits | 3 | 20,000 |
+| ON / OFF | 1 coin / 1 credit | 2 | 15,000 |
+| ON / ON | Free play | 1 | 10,000 |
+
+- **7 — Rack test** asks the game to clear racks for testing. Leave it OFF for normal play.
+- **8 — Freeze** asserts `/WAIT` at UB6 pin 24 and inhibits watchdog counting. The CPU waits while the raster continues. Switch it OFF to resume. **Pause** stops simulated time as well.
+- To restore the starting setting (`FD`), turn only switch 2 ON. Cabinet selection uses J2.R separately.
 
 ## 4. Component inspection
 
 In Ghosts'n Goblins, `A.` identifies the CPU PCB and `B.` the VIDEO PCB. Select **85606-A-2** and type `A.1F` or `1F` in the search box. Both find the same IC. On **85606-B-2**, use the full reference, for example `B.4A`.
 
+- On Pac-Man, choose **Midway**. Search for `UB6` for the CPU or `UF7` for the colour PROM.
 - On Psychic 5, pick **CPU PCB** or **VIDEO PCB**.
 - **Board:** logical placement. Tiles are coloured by domain.
 - **List:** compact list. Use **Find component / net** to search, e.g. `V_Upos_5F`, `U7` or `V.CLK6M`. On Psychic 5, a prefix of `C_` means CPU PCB and `V_` means VIDEO PCB.
-- **Physical PCB:** photographic placement. Scroll or use + / - to zoom, drag to pan, and press **Fit** to reset the camera.
+- **Physical PCB:** placement from photographs or KiCad data. Scroll or use + / - to zoom, drag to pan, and press **Fit** to reset the camera.
 - With the monitor docked, click **Expand** to use the centre column for the board. Click **Fit UI** to bring back the monitor and controls. **Fit** changes the camera only.
 
 ![Psychic 5 CPU PCB expanded into the centre column, with Fit UI above and unplaced parts below](images/guide/psychic5-physical.png)
 
 *Colours identify the hardware domains.*
 
-Move the pointer over a package, away from its pins, to read the placement note. **Tentative** means a likely match to the photograph. **Verified** means the part has been identified at that site. Neither confirms electrical continuity. **Unverified** counts provisional matches. Parts without photo coordinates appear under **UNPLACED**.
+On Pac-Man the KiCad reproduction supplies reference positions, origins and pad IDs where available. **Body inferred** marks an estimated package outline. The separate **INFERRED refs, sites and pads** strip contains estimated locations. Use the placement note before matching a virtual terminal to a real PCB. A logical link in Signal Flow gives connectivity, not the physical route of the copper.
+
+On the photographic layouts, move the pointer over a package, away from its pins, to read the placement note. **Tentative** means a likely match to the photograph. **Verified** means the part has been identified at that site. Neither confirms electrical continuity. **Unverified** counts provisional matches. Parts without photo coordinates appear under **UNPLACED**.
 
 Click a component. In **Inspect**, the DIP drawing displays the notch, package number, pin functions and states. Select **Logic** to see functional units where a supported internal logic map exists. For complex parts, such as Z80s, EPROMs and YM2203s, the diagram groups pins by function.
 
 ### Cabinet edge connectors
 
-Select **C_JAMMA1** in Psychic 5 or **A.EDGE** in Ghosts'n Goblins and open **Inspect** to see the contact labels, functions and nets.
+Select **C_JAMMA1** in Psychic 5, **A.EDGE** in Ghosts'n Goblins or **J2** in Pac-Man and open **Inspect** to see the contact labels, functions and nets.
 
 #### Psychic 5
 
@@ -216,6 +254,21 @@ Select **C_JAMMA1** in Psychic 5 or **A.EDGE** in Ghosts'n Goblins and open **In
 | c | +12 V | A4_12V |
 | d | GND (12 V) | GND |
 
+#### Pac-Man — Midway J2
+
+Use the letter or number printed on the contact. J2 has two rows of 22 contacts. For a first check, follow **J** to the Coin 1 receiver at UE8 pin 12 and compare the idle level with the level after pressing **5**.
+
+| J2 contacts | Function in the simulator |
+| --- | --- |
+| N, M, 11, 14 | P1 up, left, right, down |
+| 12, P, 13, V | Cocktail up, left, right, down |
+| J, 8 | Coin 1, Coin 2 |
+| L, 10 | Start 1, Start 2 |
+| 9, K, R | Service, Test, cabinet selection |
+| T, 16, U | Red, green, blue through the output resistors |
+| 17 | Composite sync through R36 |
+| F, H | Differential speaker output from UA11 |
+
 ## 5. Execution modes
 
 | Mode | When to use it |
@@ -223,11 +276,17 @@ Select **C_JAMMA1** in Psychic 5 or **A.EDGE** in Ghosts'n Goblins and open **In
 | FAST | Playing the game or reaching the desired screen at normal speed. Internal pin snapshots can be incomplete or stale. |
 | PIN | Inspecting live terminal states and fault injection. Can be substantially slower on a busy board. |
 
-Leave **Realtime** selected to target normal game speed. To control how far the simulation advances per screen update, clear **Realtime**, adjust **Ticks / refresh** with the arrows and enable **Run**. A smaller value slows the game down. The value is a tick budget, not a frame rate. In Signal Flow this field reads **Signal Flow timing**. Use the time controls in section 8 instead.
+Leave **Realtime** selected to target normal game speed. To control how far the simulation advances per screen update, clear **Realtime**, adjust **Ticks / refresh** with the arrows and enable **Run**. A smaller value slows the game down. The value is a tick budget, not a frame rate. In Signal Flow the toolbar shows **Signal Flow timing**. Run and Realtime indicate the current state. Use the time controls in section 8. Leaving Signal Flow restores your ordinary Run, Realtime and tick settings.
 
 In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN and leave the other domains in FAST. Selecting CLOCK or CPU in PIN runs the whole board in PIN.
 
-For live inspection, select the relevant domain's **PIN** button. In Signal Flow, **Use PIN** requests PIN for the observed network and its applicable domains. **Live PIN** applies to the selected signal. Individual endpoints marked **(FAST)** can still show old values. If you see **PIN pending: step or run**, advance time before reading the signal.
+In Pac-Man, start in FAST, pause, then select **PIN** for CPU and inspect UB6. The board keeps its current tick. While the game is running, the switch may remain pending briefly. Keep the game running to observe transitions. Select **FAST** again to resume accelerated execution. No reset is needed.
+
+Read the effective buttons. Blue means PIN and green means FAST. In a mixed configuration neither global button is highlighted. **Board**, **List** and **Physical PCB** keep PIN colours and dim FAST parts. Dimmed parts are still selectable. The normal colours return in all-PIN or all-FAST. Search and manual filters still apply.
+
+On Pac-Man a probe or intervention can keep one or more domains in PIN. The others can continue in FAST. A shared signal can bring several domains into PIN. Wait for the mode change to finish before reading a pin. Disconnect the probe and repair outstanding interventions to release their constraints. Manual PIN choices remain in effect.
+
+In Signal Flow, click a PCB pad to observe its signal directly from all FAST, even while paused. **Follow Signal** and **Signal Activity** automatically activate the PIN domains needed for the selected terminal. You can inspect the current level without advancing time or attaching a probe. Run or step to see changes. **Use PIN** is an explicit choice that persists when you leave Signal Flow. Closing the view releases automatic requests while preserving manual settings, faults and probes. **Live PIN** applies to the selected signal. Individual endpoints marked **(FAST)** can still show old values. If you see **PIN pending: step or run**, advance time before reading the signal.
 
 A physical intervention automatically brings its affected domain(s) into PIN. A component or net may be shared by multiple domains. **Return to FAST** (in Signal Flow or the applicable Logic controls) requests accelerated execution. If a fault prevents that request the UI reports `PIN active: fault present`.
 
@@ -264,15 +323,17 @@ On Psychic 5, select **CPU PCB**, find `C_R11` and click **Open link** in Inspec
 
 To force **only the isolated leg**, use **Lift** first, then **To GND** or **To VCC**. If the leg is still seated, the connected net can be affected, including other chips. The two force levels are mutually exclusive. One jumper can be installed at a time. A jumper between two seated pins may join their nets.
 
+Click outside **Pin actions** to close it. Select **Probe** explicitly to attach the probe to a terminal. Moving a probe, closing the popup and changing views all preserve faults. For example, **To GND** on seated UF7 pin 3 removes the D2 contribution to red. **Repair pin** restores that connection. **Repair all** clears outstanding interventions across the board.
+
 Use these tests **only in the simulator**. Do not copy virtual shorts or direct connections to a powered physical PCB.
 
 ## 7. Logic probe
 
-1. Enable PIN for the observed domain.
-2. Open Pin actions on a pin and click **Probe**. The Probe panel in the normal layout displays the part reference, pin number and function.
+1. Click a terminal in **DIP** or **Logic** to open **Pin actions**.
+2. Click **Probe**. The simulator automatically switches the required domains to PIN. The Probe panel in the normal layout displays the part reference, pin number and function.
 3. Watch the short sampled digital history. The pin marker and active intervention/probe list identify which pin is connected.
 4. For a slow manual input, compare its current H/L state as well as the trace. The history is finite and a slow button press may fall outside the visible history.
-5. To stop observing, use **Unprobe** on the observed terminal; attaching to another pin changes the selected probe.
+5. To stop observing, use **Unprobe** on the observed terminal or **Disconnect probe** in the active list. Disconnecting restores your requested modes wherever possible. Domains you selected manually for PIN or that still need PIN because of a fault stay in PIN. Choosing **Probe** on another terminal moves the probe and updates the required domains.
 
 ![Probe close-ups of COIN1 input in two states](images/guide/native/coin-probe.webp)
 
@@ -282,10 +343,14 @@ The probe displays sampled logic states; transitions between samples may be miss
 
 ## 8. Signal Flow
 
+![Pac-Man Signal Flow with the scope recording UB6 pin 6](images/pacman/flow.png)
+
+Connect **Probe** in Pin actions to display the oscilloscope below the map. The trace stays visible while you switch between **Signal**, **DIP** and **Logic** or detach the monitor. Tracing a net on the map leaves the probe where you connected it.
+
 1. Click **Signal Flow** in the left panel. Choose the PCB again if necessary.
 2. Select **Trace Net / Logic State** and **Signal**. Zoom with the wheel and drag to pan. Click a package and choose a pin from the list, or click a pin directly on the board. Use **Choose pin** to start a new selection.
 3. Read the net name and the lists of drivers, inputs and connectors. A triangle marks a driver and a square marks an input. A floating net or one with competing drivers has no single direction. Use the domain buttons to dim unrelated parts and **All** to show them again.
-4. Click **Use PIN** and select **Slow motion**. The coloured paths show connections. A highlighted path alone does not mean that the signal is changing.
+4. Select **Slow motion** or use **Clock step** for a single step. Both activate the required PIN domains automatically. The coloured paths show connections. A highlighted path alone does not mean that the signal is changing.
 5. Click **Signal Activity** to count changes over a sample interval. On Psychic 5, select **VIDEO PCB**, `V_U38` pin 9 (`Q2`). The 6 MHz clock changes twice per cycle.
 
 ![Psychic 5 Signal Activity on V.CLK6M](images/guide/psychic5-activity.png)
@@ -316,10 +381,10 @@ On Psychic 5, return to `V_U38` pin 9. Find `V_CN1` pin 20 and click **C_CN1 pin
 
 | Control | Effect |
 | --- | --- |
-| Real time | Target normal emulated speed. PIN may run more slowly. |
-| Slow motion | 1 microsecond per UI refresh (120 ticks on Psychic 5, 24 on Ghosts'n Goblins); observed domains and CLOCK are normally put in PIN unless explicitly overridden. |
+| Real time | Target normal emulated speed. PIN may run more slowly. **Space** switches between Pause and Real time in this view. |
+| Slow motion | 120 ticks on Psychic 5 or 24 on Ghosts'n Goblins (1 µs), 256 ticks on Pac-Man (about 6.94 µs) per refresh. Observed domains and CLOCK are normally put in PIN unless explicitly overridden. |
 | Pause | Stop advancing simulated time for inspection. |
-| Clock step | Pause and advance to the next oscillator edge on Psychic 5 or by one tick on Ghosts'n Goblins. |
+| Clock step | Pause and advance to the next oscillator edge on Psychic 5 or by one tick on Ghosts'n Goblins or Pac-Man. |
 
 ## 9. Follow Signal and Component Logic View
 
