@@ -1,6 +1,6 @@
 # HW Simulator — User Guide
 
-For the v2.3 interface.
+For the v2.3.1 interface.
 
 [Download the latest release](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest) · [Hands-on experiments](EXPERIMENTS.md) · [Project README](README.md)
 

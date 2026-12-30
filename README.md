@@ -1,4 +1,4 @@
-# HW Simulator v2.3
+# HW Simulator v2.3.1
 
 A hardware-level simulator of the original Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980) arcade boards, designed as an interactive virtual electronics laboratory and diagnostic bench.
 
@@ -12,6 +12,10 @@ The boards are reconstructed from publicly available schematics. Full correspond
 
 - [Illustrated User Guide](USER-GUIDE.md) — installation, simulator controls and circuit inspection.
 - [Hands-on Hardware Experiments](EXPERIMENTS.md) — 31 illustrated experiments covering signal tracing, fault injection and circuit behaviour.
+
+## What's new in v2.3.1
+
+Shorter component and pin tooltips hide stale FAST readings. About lists simulator, board and library credits separately.
 
 ## What's new in v2.3
 
