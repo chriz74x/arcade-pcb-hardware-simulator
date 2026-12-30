@@ -278,7 +278,7 @@ Use the letter or number printed on the contact. J2 has two rows of 22 contacts.
 
 Leave **Realtime** selected to target normal game speed. To control how far the simulation advances per screen update, clear **Realtime**, adjust **Ticks / refresh** with the arrows and enable **Run**. A smaller value slows the game down. The value is a tick budget, not a frame rate. In Signal Flow the toolbar shows **Signal Flow timing**. Run and Realtime indicate the current state. Use the time controls in section 8. Leaving Signal Flow restores your ordinary Run, Realtime and tick settings.
 
-In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN and leave the other domains in FAST. Selecting CLOCK or CPU in PIN runs the whole board in PIN.
+In Ghosts'n Goblins, you can select PIN separately for FG, BG, SPRITE, MIXER, INPUT or AUDIO. Shared signals can bring other domains into PIN too. Selecting CLOCK or CPU in PIN runs the entire board in PIN.
 
 In Pac-Man, start in FAST, pause, then select **PIN** for CPU and inspect UB6. The board keeps its current tick. While the game is running, the switch may remain pending briefly. Keep the game running to observe transitions. Select **FAST** again to resume accelerated execution. No reset is needed.
 

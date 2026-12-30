@@ -28,7 +28,7 @@ Shorter component and pin tooltips hide stale FAST readings. About lists simulat
 
 <a href="images/pacman/physical.png"><img src="images/pacman/physical.png" alt="Pac-Man in play with the Midway Physical PCB and Z80 package at UB6" width="1000"></a>
 
-*Physical PCB during a game. The selected Z80 sits below the six 4 KB ROMs. The lower strip separates inferred sites from the KiCad layout.*
+*Pac-Man PCB with the Z80 selected. The layout follows the KiCad reproduction. The **INFERRED** strip groups components with estimated positions.*
 
 | Domain | What to follow |
 | --- | --- |
@@ -45,11 +45,11 @@ Shorter component and pin tooltips hide stale FAST readings. About lists simulat
 
 ## What's new in v2.2
 
-You can inspect the cabinet edge connector on Psychic 5 and Ghosts'n Goblins. Zoom in on the physical PCB to read the contact labels, then click a contact to open **Pin actions**. Click outside the window to close it.
+You can inspect the cabinet edge connector on Psychic 5 and Ghosts'n Goblins. Zoom in on the physical PCB to read the contact labels, then click a contact to open **Pin actions**. Click outside the popup to close it.
 
 ## What's new in v2.1
 
-In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN and leave the other domains in FAST. Selecting CLOCK or CPU in PIN runs the whole board in PIN.
+In Ghosts'n Goblins, you can select PIN separately for FG, BG, SPRITE, MIXER, INPUT or AUDIO. Shared signals can bring other domains into PIN too. Selecting CLOCK or CPU in PIN runs the entire board in PIN.
 
 ## Features
 
@@ -74,7 +74,7 @@ In Ghosts'n Goblins, you can switch FG, BG, SPRITE, MIXER, INPUT or AUDIO to PIN
 
 - **Signal Flow:** trace a net on one board or across mating CPU and VIDEO connectors.
 - **Signal Activity:** display of observed signal transitions in PIN mode.
-- **Follow Signal:** upstream and downstream tracing with configurable depth from 1 to 8 component stages.
+- **Follow Signal:** click a PCB pad to trace a signal upstream or downstream through 1–8 stages. The required domains switch to PIN automatically.
 - **Component Logic View:** internal logic gates and functional blocks with live terminal states and synchronised signal tracing.
 - **Timing controls:** real-time execution, slow motion, pause and clock stepping.
 - **Detachable monitor:** separate native arcade monitor window on macOS and Windows.
@@ -86,7 +86,7 @@ Two complementary execution modes:
 - **PIN:** digital simulation at component and terminal level, including logic states, floating signals, bus contention and signal propagation.
 - **FAST:** optimised functional simulation for real-time execution. Internal pin states can be incomplete or out of date.
 
-Choose PIN or FAST for each domain. Psychic 5 and Ghosts'n Goblins have eight domains each, Pac-Man has six. Applying a fault switches the affected domains to PIN automatically.
+Choose PIN or FAST for each domain. Probes and faults automatically activate PIN where needed. Faults persist until you repair them, even if you move or disconnect the probe.
 
 ## Simulator interface
 
