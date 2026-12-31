@@ -1,12 +1,21 @@
-# HW Simulator v2.3.1
+# HW Simulator v2.4.0
 
-A hardware-level simulator of the original Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980) arcade boards, designed as an interactive virtual electronics laboratory and diagnostic bench.
-
-The boards are reconstructed from publicly available schematics. Full correspondence with the original hardware is not guaranteed. Behaviour and fault experiments may differ from a real board.
+Explore the arcade boards behind Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980). Trace signals between chips, introduce electrical faults and see how they affect the picture, sound and gameplay.
 
 ## Download
 
-[Download the latest release](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest)
+[macOS · DMG](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/download/v2.4.0/HW-Simulator-v2.4.0-macOS.dmg) · [macOS · ZIP](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/download/v2.4.0/HW-Simulator-v2.4.0-macOS.zip) · [Windows x64 · ZIP](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/download/v2.4.0/HW-Simulator-v2.4.0-Windows-x64.zip)
+
+Both macOS packages support Apple silicon and Intel Macs. Supply your own [ROM sets](#installation). If you're upgrading, keep your existing `roms` folder.
+
+## What's new in v2.4.0
+
+- **Workspace** — All three boards share the same controls. Signal Flow expands the PCB so you can follow a path while keeping the game and signal readings in view.
+- **Signal Flow** — Click a pin on the PCB. Use **Trace Net** to see its connections, **Signal Activity** to count transitions, **Bus View** to read data or addresses, and **Follow Signal** to trace the logic upstream or downstream.
+- **Logic probe** — Connect the probe from the Signal panel to see the waveform while you inspect the circuit.
+- **Updates** — Open **About** to check for a new release or turn automatic checks on or off. When a new version is available, you can read the release notes and download it from the app.
+
+[Full release notes](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/tag/v2.4.0)
 
 ## Documentation
 
