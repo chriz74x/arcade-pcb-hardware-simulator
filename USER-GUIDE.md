@@ -1,7 +1,5 @@
 # HW Simulator — User Guide
 
-For the v2.3.1 interface.
-
 [Download the latest release](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/latest) · [Hands-on experiments](EXPERIMENTS.md) · [Project README](README.md)
 
 The boards are reconstructed from publicly available schematics. Full correspondence with the original hardware is not guaranteed. Behaviour and fault experiments may differ from a real board.
@@ -20,7 +18,7 @@ The boards are reconstructed from publicly available schematics. Full correspond
 
    | Game | Archive |
    | --- | --- |
-   | Psychic 5 | `psychic5.zip` (World version, ten files at the archive root) |
+   | Psychic 5 and Psychic 5 - Toyocom | `psychic5.zip` (World version, ten files at the archive root) |
    | Ghosts'n Goblins | `gng.zip` or `gngb.zip` (complete gngb set) |
    | Pac-Man | `pacman.zip` (Midway, ten files) |
 
@@ -42,9 +40,11 @@ If macOS launches the app from a temporary location, the original adjacent folde
 | macOS | `~/Library/Application Support/HW Simulator/roms` |
 | Windows | `%LOCALAPPDATA%\HW Simulator\roms` |
 
-All three boards start running with **Realtime** selected and all domains in **FAST**. Click **Run** or press **Space** to pause or resume the board. When the search field has focus, Space enters a space in your query. To reset it, hold and release **HOLD RESET** while running. The button reads **RESET HELD** until you release it.
+All four machine entries start running with **Realtime** selected and all domains in **FAST**. Click **Run** or press **Space** to pause or resume the board. When the search field has focus, Space enters a space in your query. To reset it, hold and release **HOLD RESET** while running. The button reads **RESET HELD** until you release it.
 
-Psychic 5 opens at 270 degrees and can be rotated to 90 degrees. Ghosts'n Goblins opens at 180 degrees and can be rotated to 0 degrees. Pac-Man opens at 0 degrees and can be rotated to 180 degrees.
+Both Psychic 5 variants open at 270 degrees and can be rotated to 90 degrees. Ghosts'n Goblins opens at 180 degrees and can be rotated to 0 degrees. Pac-Man opens at 0 degrees and can be rotated to 180 degrees.
+
+For **Psychic 5 - Toyocom**, open **Physical PCB → VIDEO PCB** and click a Toyocom package to inspect its discrete circuit. Use **`< PCB`** to return. The [Toyocom circuit guide](README-Toyocom.md) explains the three modules and identifies their ICs.
 
 ## 2. Simulator interface
 

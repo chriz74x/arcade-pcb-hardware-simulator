@@ -1,12 +1,24 @@
-# HW Simulator v2.4.0
+# HW Simulator v2.5.0
 
 Explore the arcade boards behind Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980). Trace signals between chips, introduce electrical faults and see how they affect the picture, sound and gameplay.
 
+## What's new in v2.5.0
+
+**Psychic 5 Hybrid** is an experimental variant of the original Jaleco Psychic 5 board. It replaces three Toyocom modules on the video board with discrete circuits reconstructed from a physical Psychic 5 bootleg PCB. The replacements take over video timing from one N-8633-S and the foreground (FG) and background (BG) layers from two N-8633-V modules.
+
+| Original Toyocom module | Reconstructed circuit |
+|---|---|
+| N-8633-S · Video timing | 14 ICs generate and distribute the horizontal and vertical timing signals. |
+| N-8633-V · Foreground (FG) | 9 ICs fetch tile codes and attributes for the foreground, including text and title graphics. |
+| N-8633-V · Background (BG) | 9 ICs fetch tile codes and attributes for the scrolling playfield. |
+
+Choose **Psychic 5 - Toyocom** to try the variant or **Psychic 5** for the original board. Both use the same World ROM set, `psychic5.zip`.
+
+Open **Physical PCB → VIDEO PCB** and click a Toyocom package to inspect its ICs and pins. Use **`< PCB`** to return to the video board. The [Toyocom circuit guide](README-Toyocom.md) explains the three circuits and identifies all 32 ICs in annotated photographs.
+
 ## Download
 
-[macOS · DMG](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/download/v2.4.0/HW-Simulator-v2.4.0-macOS.dmg) · [macOS · ZIP](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/download/v2.4.0/HW-Simulator-v2.4.0-macOS.zip) · [Windows x64 · ZIP](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases/download/v2.4.0/HW-Simulator-v2.4.0-Windows-x64.zip)
-
-Both macOS packages support Apple silicon and Intel Macs. Supply your own [ROM sets](#installation). If you're upgrading, keep your existing `roms` folder.
+See [GitHub Releases](https://github.com/chriz74x/arcade-pcb-hardware-simulator/releases) for published macOS and Windows builds. Supply your own [ROM sets](#installation). If you are upgrading, keep your existing `roms` folder.
 
 ## What's new in v2.4.0
 
