@@ -20,12 +20,7 @@ For example, the foreground tile code travels from RAM1 through registers **5.3*
 
 ## Circuit guide and IC legend
 
-Select a photo to enlarge it, or expand a circuit below for the IC legend.
-
-<p><a href="images/toyocom/timing.jpg"><img src="images/toyocom/timing-thumb.jpg" width="82" height="82" alt="Video timing"></a> &nbsp; <a href="images/toyocom/foreground.jpg"><img src="images/toyocom/foreground-thumb.jpg" width="82" height="82" alt="Foreground"></a> &nbsp; <a href="images/toyocom/background.jpg"><img src="images/toyocom/background-thumb.jpg" width="82" height="82" alt="Background"></a></p>
-
-<details>
-<summary><strong>N-8633-S · Video timing · 14 ICs</strong></summary>
+### N-8633-S · Video timing · 14 ICs
 
 The horizontal counters track the pixel position within a line. The vertical counters track the line within a frame. The XOR gates adjust the count signals for screen orientation. The 74LS245 at 4.6 and the 74LS374 at 3.6 put horizontal and vertical counts on the shared bus at different times.
 
@@ -82,10 +77,7 @@ The horizontal counters track the pixel position within a line. The vertical cou
 </tbody>
 </table>
 
-</details>
-
-<details>
-<summary><strong>N-8633-V · Foreground · 9 ICs</strong></summary>
+### N-8633-V · Foreground · 9 ICs
 
 The foreground circuit reads the tile code and its attributes from 2 KiB of SRAM. The code selects the graphic for a character or title tile. The 74LS373 latch at 5.4 passes the attribute bits while enabled and holds them when the enable goes low. These bits supply extra graphics address bits, palette selection and flip controls.
 
@@ -127,10 +119,7 @@ The foreground circuit reads the tile code and its attributes from 2 KiB of SRAM
 </tbody>
 </table>
 
-</details>
-
-<details>
-<summary><strong>N-8633-V · Background · 9 ICs</strong></summary>
+### N-8633-V · Background · 9 ICs
 
 The background circuit uses 8 KiB of SRAM for the scrolling playfield. The 74LS161 at 7.8 times the tile fetches. Pin 12 of the attribute latch at 7.4 supplies the signal that selects between the two graphics EPROMs marked 7 and 8 on the bootleg. Both EPROMs sit outside the highlighted circuit.
 
@@ -171,5 +160,3 @@ The background circuit uses 8 KiB of SRAM for the scrolling playfield. The 74LS1
 </tr>
 </tbody>
 </table>
-
-</details>
