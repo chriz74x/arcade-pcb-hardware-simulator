@@ -1,6 +1,11 @@
-# HW Simulator v2.5.0
+# HW Simulator v2.5.1
 
 Explore the arcade boards behind Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980). Trace signals between chips, introduce electrical faults and see how they affect the picture, sound and gameplay.
+
+## What's new in v2.5.1
+
+- **Follow Signal** makes it easier to distinguish electrical connections between pins from logical dependencies inside each chip.
+- A **legend below the PCB** explains the lines, arrows and markers in each Signal Flow mode.
 
 ## What's new in v2.5.0
 
