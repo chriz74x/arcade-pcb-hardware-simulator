@@ -1,6 +1,10 @@
-# HW Simulator v2.5.1
+# HW Simulator v2.5.2
 
 Explore the arcade boards behind Jaleco Psychic 5 (1987), Capcom Ghosts'n Goblins (1985) and Midway Pac-Man (1980). Trace signals between chips, introduce electrical faults and see how they affect the picture, sound and gameplay.
+
+## What's new in v2.5.2
+
+Realtime simulation now runs at a consistent speed across monitor refresh rates, including when moving the window between displays.
 
 ## What's new in v2.5.1
 
