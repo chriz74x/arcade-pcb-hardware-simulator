@@ -8,7 +8,7 @@ The original Jaleco Psychic 5 video board uses one Toyocom N-8633-S for video ti
 
 ## Reading the photographs
 
-The labels **5.2**, **7.8**, **O1**, **O2**, **RAM1**, **RAM2** and the other position labels in the tables are reference designators assigned for this reconstruction. They were added to the photographs. The IC column lists the chip type for each position. O1 and O2 identify the two sideways chips in the timing circuit.
+Component references match those used in the simulator’s Physical PCB view.
 
 Inside each package, Physical PCB shows the relative positions of the chips on the bootleg. Photographs and continuity checks establish part of the wiring. Some connections are inferred, including connections based on [Sehyeon Kim (Raki)’s Psychic 5 FPGA core](https://github.com/ika-musume/ikacore_Psychic5) (GPL v2 or later).
 
